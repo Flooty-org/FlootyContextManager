@@ -22,6 +22,8 @@ mutable struct ContextStore <: AbstractContextStore
     use_embeddings::Bool
 end
 
+StructTypes.StructType(::Type{ContextStore}) = StructTypes.Mutable()
+
 function ContextStore(;embedder=nothing, use_embeddings::Bool=false)
     ContextStore(ContextMessage[], embedder, use_embeddings)
 end
