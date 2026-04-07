@@ -4,17 +4,6 @@ using FlootyAbstract: AbstractMessage, AbstractEmbedder
 export ContextStore, ContextMessage, add_message!, clear_history!, get_full_history
 export enable_embeddings!, disable_embeddings!, embeddings_enabled
 
-struct ContextMessage
-    id::UUID
-    message::AbstractMessage
-    embedding::Union{Vector{Float64}, Nothing}
-    timestamp::Float64
-    metadata::Dict{String, Any}
-end
-
-function ContextMessage(msg::AbstractMessage; embedding=nothing, metadata=Dict{String, Any}())
-    ContextMessage(uuid4(), msg, embedding, time(), metadata)
-end
 
 mutable struct ContextStore <: AbstractContextStore
     messages::Vector{ContextMessage}
